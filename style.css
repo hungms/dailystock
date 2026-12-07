@@ -8,6 +8,8 @@
   --accent: #0a58c2;
   --up: #b31b26;   /* 紅升 */
   --down: #0a4aa6; /* 藍跌 */
+  --col: 920px;    /* 內容欄最大闊度（iPad 橫向置中） */
+  --pad: max(20px, calc((100vw - var(--col)) / 2));
 }
 
 * { box-sizing: border-box; }
@@ -45,7 +47,7 @@ button.primary:active { background: #084a9f; }
 /* ---------- 搜尋 ---------- */
 .top {
   flex: none;
-  padding: 16px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left));
+  padding: 16px var(--pad) 8px;
 }
 .search { display: flex; gap: 12px; }
 .search input {
@@ -64,7 +66,7 @@ button.primary:active { background: #084a9f; }
 
 .notice {
   flex: none;
-  margin: 4px 20px 0;
+  margin: 4px var(--pad) 0;
   padding: 12px 16px;
   border: 2px solid #b08800;
   background: #fff8c5;
@@ -78,8 +80,7 @@ button.primary:active { background: #084a9f; }
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 24px;
-  padding: 8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left));
-  border-top: 2px solid var(--line);
+  padding: 8px var(--pad);
 }
 .stock-head[hidden] { display: none; }
 .stock-name {
@@ -106,7 +107,8 @@ button.primary:active { background: #084a9f; }
   -webkit-overflow-scrolling: touch;
 }
 table {
-  width: 100%;
+  width: min(100%, var(--col));
+  margin: 0 auto;
   border-collapse: separate;
   border-spacing: 0;
   font-size: clamp(26px, 3.6vw, 34px);
